@@ -1,0 +1,32 @@
+# Equal displays, whitespace, duplicate models and invalid numeric boundaries.
+
+  # Leading whitespace before a comment is allowed.
+MANAGER Eva
+DISPLAY Square-A 3000 4000 100
+DISPLAY Square-B 3000 4000 100
+DISPLAY Square-A 1920 1080 90
+ASSIGN   Square-A   Eva
+ASSIGN Square-B Eva
+COMPARE Square-A Square-B
+ASSIST Eva
+DISPLAY Zero 0 1080 100
+DISPLAY Negative 1920 -1080 100
+DISPLAY ZeroPpi 1920 1080 0
+DISPLAY NotFinite 1920 1080 NaN
+DISPLAY Infinite 1920 1080 Infinity
+DISPLAY TooWide 2147483648 1080 100
+DISPLAY Huge 2147483647 2147483647 100
+MANAGER Extra word
+BUY Square-A Eva extra
+COMPARE Square-A Missing
+MANAGER
+ASSIST eva
+BUY Square-A Eva
+ASSIST Eva
+BUY Square-B Eva
+ASSIST Eva
+# A valid command after errors proves that parsing continued.
+MANAGER Recovery
+DISPLAY Recovery-Display 1920 1080 100
+ASSIGN Recovery-Display Recovery
+ASSIST Recovery
